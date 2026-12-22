@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ai-document-assistant-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    disk:
+      name: app-data
+      mountPath: /opt/render/project/src/backend/persist
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: DATABASE_URL
+        value: sqlite:////opt/render/project/src/backend/persist/documind.db
+      - key: UPLOAD_DIRECTORY
+        value: /opt/render/project/src/backend/persist/uploads
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

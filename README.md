@@ -85,6 +85,14 @@ Open the local URL printed by Vite (usually `http://localhost:5173`). Use the si
 
 For a non-default backend URL, set `BACKEND_API_URL` in the frontend environment; Vite proxies `/api` requests to it during development.
 
+## Public deployment (Vercel + Render)
+
+Deployment configuration is included in `frontend/vercel.json` and `render.yaml`. Deploy the backend to Render from the repository root using the blueprint. The blueprint configures a persistent disk for the SQLite database and uploaded PDFs; its paid `starter` instance and disk are required for persistence. Set `CORS_ORIGINS` in the Render service to a JSON list containing your Vercel origin, for example `["https://your-app.vercel.app"]`. Set `GROQ_API_KEY` in Render to enable chat.
+
+Deploy the Vercel project with `frontend` as its root directory. Set `VITE_API_BASE_URL` in Vercel to the Render service origin (for example `https://your-api.onrender.com`, without a trailing slash), then redeploy the frontend. The Vercel rewrite serves the React app for client-side routes.
+
+**Public access warning:** this app has no authentication or per-user data isolation. Anyone who can reach the deployed app can view and delete shared documents and chat history, and uploaded files may contain sensitive information. Only deploy non-sensitive demo data unless authentication and access controls have been added. Do not put `GROQ_API_KEY` in Vercel or frontend variables.
+
 ## Environment variables and secrets
 
 Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env` before configuring local services. Do not commit `.env` files. The Groq key belongs only in the backend environment; never expose it as a frontend variable or bundle it into browser code. For production, configure `VITE_API_BASE_URL` to the backend origin and set backend CORS to the frontend origin.

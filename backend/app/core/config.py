@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     database_url: str = ""
     groq_api_key: SecretStr = SecretStr("")
-    groq_chat_model: str = "llama-3.3-70b-versatile"
+    groq_chat_model: str = "openai/gpt-oss-20b"
     openai_api_key: SecretStr = SecretStr("")
     openai_embedding_model: str = "text-embedding-3-small"
     chroma_persist_directory: Path = Path("./chroma_db")
